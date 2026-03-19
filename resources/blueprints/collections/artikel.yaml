@@ -1,0 +1,69 @@
+title: Artikel
+fields:
+  -
+    handle: title
+    field:
+      type: text
+      required: true
+      validate: required
+      display: Titel
+  -
+    handle: excerpt
+    field:
+      type: textarea
+      display: Teaser / Excerpt
+      instructions: Kurze Zusammenfassung (erscheint in Listen-Ansichten und SEO)
+      rows: 3
+  -
+    handle: featured_image
+    field:
+      type: assets
+      display: Titelbild
+      container: assets
+      max_files: 1
+      mode: list
+  -
+    handle: reading_time
+    field:
+      type: integer
+      display: Lesezeit (Minuten)
+      default: 5
+  -
+    handle: kategorien
+    field:
+      type: terms
+      display: Kategorie
+      taxonomies:
+        - kategorien
+      mode: select
+      max_items: 1
+  -
+    handle: content
+    field:
+      type: bard
+      display: Inhalt
+      sets:
+        common:
+          display: Inhaltsblöcke
+          sets:
+            newsletter_cta:
+              display: Newsletter CTA
+              fields:
+                -
+                  handle: headline
+                  field:
+                    type: text
+                    display: Überschrift
+                -
+                  handle: text
+                  field:
+                    type: textarea
+                    display: Text
+            pull_quote:
+              display: Zitat
+              fields:
+                -
+                  handle: quote
+                  field:
+                    type: textarea
+                    display: Zitat

@@ -1,0 +1,84 @@
+{{# ─────────────────────────────────────────
+   SINGLE ARTICLE PAGE
+───────────────────────────────────────── #}}
+<article itemscope itemtype="https://schema.org/Article">
+
+  <header class="article-header">
+    {{ kategorien }}
+      <a href="{{ url }}" class="label">{{ title }}</a>
+    {{ /kategorien }}
+    <h1 itemprop="headline">{{ title }}</h1>
+    <div class="article-byline">
+      <div class="author-avatar" aria-hidden="true"></div>
+      <span itemprop="author">{{ author:name ?? 'Mira Rodrigues' }}</span>
+      <span style="color:var(--border)">·</span>
+      <time datetime="{{ date format='Y-m-d' }}" itemprop="datePublished">{{ date format="d. M. Y" }}</time>
+      <span style="color:var(--border)">·</span>
+      <span>{{ reading_time }} Min. Lesezeit</span>
+    </div>
+  </header>
+
+  {{ if featured_image }}
+    <div class="article-feature-img-wrap">
+      <img
+        src="{{ featured_image }}"
+        alt="{{ title }}"
+        class="article-feature-img"
+        itemprop="image"
+        loading="eager"
+      />
+    </div>
+  {{ /if }}
+
+  <div class="article-body" itemprop="articleBody">
+    {{ content }}
+  </div>
+
+</article>
+
+{{# ─────────────────────────────────────────
+   INLINE NEWSLETTER CTA
+───────────────────────────────────────── #}}
+<div class="container">
+  <div style="max-width:720px; margin:0 auto; padding:0 var(--gutter);">
+    <div class="inline-newsletter">
+      <h3>Das klingt nach dir?</h3>
+      <p>Im Soma Newsletter bekommst du einmal pro Woche einen Impuls wie diesen — direkt in dein Postfach.</p>
+      <form action="#" method="POST" class="inline-newsletter-form">
+        <input type="email" name="email" placeholder="Deine E-Mail-Adresse" required />
+        <button type="submit" class="btn btn-primary">Abonnieren</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+{{# ─────────────────────────────────────────
+   AUTHOR BIO
+───────────────────────────────────────── #}}
+<div style="max-width:720px; margin:0 auto; padding:0 var(--gutter);">
+  <div class="author-bio">
+    <div class="author-bio-avatar" aria-hidden="true"></div>
+    <div>
+      <h4>{{ author:name ?? 'Mira Rodrigues' }}</h4>
+      <p>Zertifizierte Yoga- und Meditationslehrerin, Gründerin von Soma. Schreibt über Gesundheit ohne Perfektion — aus eigener Erfahrung.</p>
+    </div>
+  </div>
+</div>
+
+{{# ─────────────────────────────────────────
+   RELATED ARTICLES
+───────────────────────────────────────── #}}
+<section class="section section--cream-dark">
+  <div class="container">
+    <div class="section-header">
+      <h2>Das könnte dich auch interessieren</h2>
+    </div>
+    <div class="articles-grid">
+      {{ collection:artikel limit="3" query_scope="not_self" :not_id="id" sort="random" as="related" }}
+        {{ related }}
+          {{ partial:article_card }}
+        {{ /related }}
+      {{ /collection:artikel }}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+<footer id="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <div class="logo">SOMA</div>
+        <p>Gesundheit ohne Drama. Wissen für Körper und Kopf — für alle, die neugierig sind.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Themen</h4>
+        <ul>
+          {{ taxonomy:kategorien }}
+            <li><a href="/themen/{{ slug }}">{{ title }}</a></li>
+          {{ /taxonomy:kategorien }}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Soma</h4>
+        <ul>
+          <li><a href="/ueber-soma">Über Soma</a></li>
+          <li><a href="/newsletter">Newsletter</a></li>
+          <li><a href="/artikel">Alle Artikel</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Rechtliches</h4>
+        <ul>
+          <li><a href="/impressum">Impressum</a></li>
+          <li><a href="/datenschutz">Datenschutz</a></li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="footer-bottom">
+      <span>© {{ now format="Y" }} Soma Archives. Alle Rechte vorbehalten.</span>
+      <span>soma-archives.com</span>
+    </div>
+  </div>
+</footer>

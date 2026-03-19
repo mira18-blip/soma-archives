@@ -1,0 +1,6 @@
+title: Hauptnavigation
+collections:
+  - pages
+  - artikel
+max_depth: 2
+expects_root: false

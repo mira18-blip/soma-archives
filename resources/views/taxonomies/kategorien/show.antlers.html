@@ -1,0 +1,38 @@
+{{# ─────────────────────────────────────────
+   CATEGORY (TAXONOMY TERM) PAGE
+───────────────────────────────────────── #}}
+
+<div class="page-hero">
+  <div class="container">
+    <span class="label">Thema</span>
+    {{ if slug == "ernaehrung" }}<h1>Ernährung</h1>
+    {{ elseif slug == "hormongesundheit" }}<h1>Hormongesundheit</h1>
+    {{ elseif slug == "stressmanagement" }}<h1>Stressmanagement</h1>
+    {{ elseif slug == "meditation" }}<h1>Meditation & Mindset</h1>
+    {{ elseif slug == "schlaf" }}<h1>Schlaf</h1>
+    {{ elseif slug == "ayurveda" }}<h1>Ayurveda</h1>
+    {{ elseif slug == "bewegung" }}<h1>Bewegung</h1>
+    {{ elseif slug == "yoga" }}<h1>Yoga</h1>
+    {{ else }}<h1>{{ slug }}</h1>
+    {{ /if }}
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="blog-grid">
+      {{ collection:artikel :taxonomy:kategorien="slug" sort="date:desc" as="articles" }}
+        {{ articles }}
+          {{ partial:article_card }}
+        {{ /articles }}
+      {{ /collection:artikel }}
+    </div>
+
+    {{ if no_results }}
+      <div style="padding: 6rem 0; text-align: center;">
+        <p style="color: var(--color-text-light); font-size: 1.125rem;">Noch keine Artikel in dieser Kategorie — bald kommt mehr!</p>
+        <a href="/artikel" class="btn btn-primary" style="display: inline-block; margin-top: 2rem;">Alle Artikel</a>
+      </div>
+    {{ /if }}
+  </div>
+</section>

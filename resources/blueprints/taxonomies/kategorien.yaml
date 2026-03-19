@@ -1,0 +1,14 @@
+title: Kategorie
+fields:
+  -
+    handle: title
+    field:
+      type: text
+      required: true
+      display: Name
+  -
+    handle: description
+    field:
+      type: textarea
+      display: Beschreibung
+      rows: 2

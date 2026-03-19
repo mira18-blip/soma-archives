@@ -1,0 +1,27 @@
+{{# Reusable article card partial
+   Call with: {{ partial:article_card }}
+   Entry fields are in scope directly: title, url, excerpt, kategorien, date, reading_time, featured_image
+#}}
+<article class="post-card">
+  <a href="{{ url }}" class="post-card-link" tabindex="-1" aria-hidden="true">
+    <div class="post-card-img">
+      {{ if featured_image }}
+        <img src="{{ featured_image }}" alt="{{ title }}" loading="lazy" onerror="this.style.display='none'" />
+      {{ /if }}
+    </div>
+  </a>
+  {{ kategorien }}
+    <a href="/themen/{{ slug }}" class="label">{{ title }}</a>
+  {{ /kategorien }}
+  <h3>
+    <a href="{{ url }}">{{ title }}</a>
+  </h3>
+  {{ if excerpt }}
+    <p>{{ excerpt }}</p>
+  {{ /if }}
+  <div class="post-meta">
+    <span>{{ reading_time }} Min.</span>
+    <span class="sep">·</span>
+    <span>{{ date format="d. M. Y" }}</span>
+  </div>
+</article>

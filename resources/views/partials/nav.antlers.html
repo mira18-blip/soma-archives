@@ -1,0 +1,46 @@
+<header id="site-header">
+  <nav class="nav-inner" aria-label="Hauptnavigation">
+
+    <a href="/" class="nav-logo" aria-label="Soma Archives Startseite">
+      SOMA
+      <span>Archives</span>
+    </a>
+
+    <ul class="nav-links" role="list">
+
+      {{# Artikel dropdown with all categories #}}
+      <li class="nav-item">
+        <a href="/artikel" class="nav-toggle">Artikel</a>
+        <div class="nav-dropdown" role="menu">
+          <a href="/artikel" class="dd-all" role="menuitem">Alle Artikel</a>
+          <span class="dd-label">Kategorien</span>
+          {{ taxonomy:kategorien }}
+            <a href="/themen/{{ slug }}" role="menuitem">{{ title }}</a>
+          {{ /taxonomy:kategorien }}
+        </div>
+      </li>
+
+      <li class="nav-item">
+        <a href="/ueber-soma">Über Soma</a>
+      </li>
+
+    </ul>
+
+    <a href="/newsletter" class="btn btn-primary">Newsletter</a>
+
+    <button class="nav-hamburger" id="hamburger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+
+  </nav>
+</header>
+
+{{# Mobile menu #}}
+<div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile Navigation">
+  <a href="/artikel" style="font-weight:700;">Alle Artikel</a>
+  {{ taxonomy:kategorien }}
+    <a href="/themen/{{ slug }}" style="font-size:15px; padding-left:16px; color:var(--muted);">{{ title }}</a>
+  {{ /taxonomy:kategorien }}
+  <a href="/ueber-soma" style="font-weight:700;">Über Soma</a>
+  <a href="/newsletter" class="mobile-nl-btn">Newsletter abonnieren</a>
+</div>

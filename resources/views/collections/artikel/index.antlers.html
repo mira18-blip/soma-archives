@@ -1,0 +1,54 @@
+{{# ─────────────────────────────────────────
+   ARTIKEL LISTING PAGE
+───────────────────────────────────────── #}}
+<div class="page-hero">
+  <div class="container">
+    <span class="label">Alle Themen. Ein Ort.</span>
+    <h1>Artikel</h1>
+  </div>
+</div>
+
+{{# Category filter bar #}}
+<div class="category-filter" role="navigation" aria-label="Kategorien filtern">
+  <div class="container">
+    <a href="/artikel" class="filter-btn {{ unless segment_2 }}active{{ /unless }}">Alle</a>
+    {{ taxonomy:kategorien }}
+      <a href="/themen/{{ slug }}" class="filter-btn">{{ title }}</a>
+    {{ /taxonomy:kategorien }}
+  </div>
+</div>
+
+{{# Articles grid #}}
+<section class="section">
+  <div class="container">
+    {{ collection:artikel paginate="9" as="articles" }}
+
+      {{ if no_results }}
+        <p class="no-results">Noch keine Artikel vorhanden. Schau bald wieder vorbei!</p>
+      {{ else }}
+        <div class="blog-grid">
+          {{ articles }}
+            {{ partial:article_card }}
+          {{ /articles }}
+        </div>
+
+        {{# Pagination #}}
+        {{ paginate }}
+          {{ if prev_page }}
+            <div class="pagination">
+              <a href="{{ prev_page }}" class="btn btn-outline">← Neuere Artikel</a>
+              {{ if next_page }}
+                <a href="{{ next_page }}" class="btn btn-outline">Ältere Artikel →</a>
+              {{ /if }}
+            </div>
+          {{ elseif next_page }}
+            <div class="pagination">
+              <a href="{{ next_page }}" class="btn btn-outline">Ältere Artikel →</a>
+            </div>
+          {{ /if }}
+        {{ /paginate }}
+      {{ /if }}
+
+    {{ /collection:artikel }}
+  </div>
+</section>

@@ -1,0 +1,187 @@
+{{# ─────────────────────────────────────────
+   HERO
+───────────────────────────────────────── #}}
+<section class="hero-wrap">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Gesundheit neu gedacht</div>
+      <h1 class="hero-headline">
+        Dein Körper weiß<br>
+        mehr als du<br>
+        <em>denkst.</em>
+      </h1>
+      <p class="hero-sub">
+        Soma ist deine Erinnerung — an alles, was du eigentlich weißt, aber im Alltag vergisst. Für Körper und Kopf. Ohne Druck.
+      </p>
+      <div class="hero-actions">
+        <a href="/artikel" class="btn btn-primary">Artikel entdecken</a>
+        <a href="/newsletter" class="btn btn-outline">Zum Newsletter</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-img-frame">
+        {{# Add your photo here via the Statamic CP → Assets #}}
+      </div>
+      <div class="hero-img-badge">
+        <div class="badge-num">
+          {{ collection:artikel }}{{ if first }}{{ total_results }}{{ /if }}{{ /collection:artikel }}
+        </div>
+        <div class="badge-text">Artikel für Körper &amp; Kopf</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{# ─────────────────────────────────────────
+   TICKER
+───────────────────────────────────────── #}}
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track">
+    {{ taxonomy:kategorien }}
+      <span>{{ title }}</span><span class="dot">✦</span>
+    {{ /taxonomy:kategorien }}
+    {{# Duplicate for seamless loop #}}
+    {{ taxonomy:kategorien }}
+      <span>{{ title }}</span><span class="dot">✦</span>
+    {{ /taxonomy:kategorien }}
+  </div>
+</div>
+
+{{# ─────────────────────────────────────────
+   FEATURED ARTICLE (most recent)
+───────────────────────────────────────── #}}
+{{ collection:artikel limit="1" }}
+<section class="section">
+  <div class="container">
+    <div class="featured-inner">
+      <div class="featured-img">
+        {{ if featured_image }}
+          <img src="{{ featured_image }}" alt="{{ title }}" loading="lazy" />
+        {{ /if }}
+      </div>
+      <div class="featured-content">
+        {{ kategorien }}
+          <a href="{{ url }}" class="label">{{ title }}</a>
+        {{ /kategorien }}
+        <h2><a href="{{ url }}">{{ title }}</a></h2>
+        {{ if excerpt }}<p>{{ excerpt }}</p>{{ /if }}
+        <div class="post-meta" style="margin-bottom: 32px;">
+          <span>{{ author:name ?? 'Mira Rodrigues' }}</span>
+          <span class="sep">·</span>
+          <span>{{ date format="d. M. Y" }}</span>
+          <span class="sep">·</span>
+          <span>{{ reading_time }} Min. Lesezeit</span>
+        </div>
+        <a href="{{ url }}" class="btn btn-outline">Artikel lesen</a>
+      </div>
+    </div>
+  </div>
+</section>
+{{ /collection:artikel }}
+
+{{# ─────────────────────────────────────────
+   MANIFESTO
+───────────────────────────────────────── #}}
+<section class="section section--dark">
+  <div class="container">
+    <div class="manifesto-inner">
+      <span class="label label--light" style="display:block; margin-bottom:40px;">Die Idee hinter Soma</span>
+      <blockquote>
+        „Du weißt eigentlich schon alles.<br>
+        <strong>Du brauchst jemanden,<br>der dich daran erinnert."</strong>
+      </blockquote>
+      <p>
+        Im Alltag, unter Stress, spät abends mit einer Tafel Schokolade — vergessen wir, was wir wissen. Soma ist kein weiteres Wellness-Programm. Soma ist die Erinnerung, der Ort, die Community — wo du wiederentdeckst, was dein Körper wirklich braucht.
+      </p>
+      <span class="manifesto-sig">— Mira, Gründerin von Soma</span>
+    </div>
+  </div>
+</section>
+
+{{# ─────────────────────────────────────────
+   THREE PATHS
+───────────────────────────────────────── #}}
+<section class="section">
+  <div class="container">
+    <div class="paths-header">
+      <span class="label">Wo möchtest du starten?</span>
+      <h2>Dein Weg. Dein Tempo.</h2>
+    </div>
+    <div class="paths-grid">
+      <div class="path-card path-card--dark">
+        <span class="path-num">01</span>
+        <h3>Der Newsletter</h3>
+        <p>5 Minuten. Einmal pro Woche. Die wichtigsten Impulse für Körper und Kopf — ohne Überforderung, ohne Druck.</p>
+        <a href="/newsletter" class="path-cta">Jetzt abonnieren</a>
+      </div>
+      <div class="path-card">
+        <span class="path-num">02</span>
+        <h3>Die Artikel</h3>
+        <p>Wenn du tiefer gehen willst. Fundierte, ehrliche Texte zu Yoga, Ernährung, Hormonen, Meditation und mehr.</p>
+        <a href="/artikel" class="path-cta">Alle Artikel</a>
+      </div>
+      <div class="path-card path-card--soon">
+        <span class="soon-badge">Bald</span>
+        <span class="path-num">03</span>
+        <h3>Die Community</h3>
+        <p>Bald kommt das, wofür Soma wirklich steht. Eine echte Community — wie ein Fitnessstudio für alles, was zählt.</p>
+        <span class="path-cta path-cta--disabled">In Kürze verfügbar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{# ─────────────────────────────────────────
+   RECENT ARTICLES
+───────────────────────────────────────── #}}
+<section class="section section--cream-dark">
+  <div class="container">
+    <div class="section-header">
+      <h2>Zuletzt erschienen</h2>
+      <a href="/artikel">Alle Artikel →</a>
+    </div>
+    <div class="articles-grid">
+      {{ collection:artikel limit="3" offset="1" as="articles" }}
+        {{ articles }}
+          {{ partial:article_card }}
+        {{ /articles }}
+      {{ /collection:artikel }}
+    </div>
+  </div>
+</section>
+
+{{# ─────────────────────────────────────────
+   NEWSLETTER CTA
+───────────────────────────────────────── #}}
+<section class="section section--dark">
+  <div class="container">
+    <div class="newsletter-cta-inner">
+      <div class="newsletter-cta-content">
+        <span class="label label--light" style="margin-bottom:20px; display:block;">Der Soma Newsletter</span>
+        <h2>Kein Drama.<br><em>Nur das Wichtigste.</em></h2>
+        <p>Einmal pro Woche. Klein, wirksam — wie eine gute Erinnerung. Keine ellenlangen Mails, kein Perfektionismus.</p>
+        <ul class="newsletter-perks">
+          <li>Ein Impuls für Körper oder Kopf</li>
+          <li>Ein Tipp, den du sofort umsetzen kannst</li>
+          <li>Neue Artikel, wenn sie erscheinen</li>
+          <li>Kein Spam. Wirklich.</li>
+        </ul>
+      </div>
+      <div class="newsletter-form-card">
+        <h3>Dabei sein.</h3>
+        <p>Kein Drama. Einmal die Woche. Jederzeit kündbar.</p>
+        {{# Replace action URL with your newsletter provider (e.g. Mailchimp, Kit, Brevo) #}}
+        <form action="#" method="POST" class="newsletter-form" id="home-nl-form">
+          <div class="form-field">
+            <input type="text" name="first_name" placeholder="Dein Vorname" autocomplete="given-name" />
+          </div>
+          <div class="form-field">
+            <input type="email" name="email" placeholder="Deine E-Mail-Adresse" required autocomplete="email" />
+          </div>
+          <button type="submit" class="form-submit">Jetzt abonnieren</button>
+          <p class="form-note">Kein Spam. Jederzeit abmeldbar. Versprochen.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

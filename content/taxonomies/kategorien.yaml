@@ -1,0 +1,3 @@
+title: Kategorien
+template: taxonomies/kategorien/show
+route: '/themen/{slug}'

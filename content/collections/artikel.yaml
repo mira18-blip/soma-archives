@@ -1,0 +1,14 @@
+title: Artikel
+template: collections/artikel/show
+layout: layout
+route: '/artikel/{slug}'
+sort_dir: desc
+sort_field: date
+date: true
+dated: true
+propagate: false
+revisions: false
+taxonomies:
+  - kategorien
+structure:
+  max_depth: 1

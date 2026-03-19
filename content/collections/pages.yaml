@@ -1,0 +1,9 @@
+title: Seiten
+template: default
+layout: layout
+route: '{slug}'
+propagate: false
+revisions: false
+structure:
+  root: true
+  max_depth: 3
